@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Enterprise Inventory Dashboard | RabTech Capstone</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- WCAG 2.1 Skip Link for Keyboard Users -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Top Navigation Header -->
+  <header class="site-header">
+    <div class="brand">
+      <h1>NexusOps Dashboard</h1>
+    </div>
+
+    <nav aria-label="Primary Navigation">
+      <ul>
+        <li><a href="index.html" aria-current="page">Dashboard</a></li>
+        <li><a href="settings.html">Account &amp; Settings</a></li>
+      </ul>
+    </nav>
+
+    <form role="search" action="#" method="get" aria-label="Search inventory">
+      <label for="global-search">Search items</label>
+      <input type="search" id="global-search" name="q" placeholder="Search products..." aria-label="Search products">
+      <button type="submit">Search</button>
+    </form>
+  </header>
+
+  <div class="dashboard-layout">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" aria-label="Dashboard Sidebar">
+      <nav aria-label="Sidebar Menu">
+        <h2>Workspace</h2>
+        <ul>
+          <li><a href="#overview">Overview</a></li>
+          <li><a href="#inventory-table">Inventory Catalog</a></li>
+          <li><a href="#quick-add">Add New Item</a></li>
+          <li><a href="settings.html">Preferences</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main id="main-content">
+      <!-- KPI Summary Section -->
+      <section id="overview" aria-labelledby="overview-heading">
+        <h2 id="overview-heading">Performance Overview</h2>
+
+        <article aria-labelledby="kpi-revenue">
+          <h3 id="kpi-revenue">Total Revenue</h3>
+          <p>$48,920.00</p>
+        </article>
+
+        <article aria-labelledby="kpi-orders">
+          <h3 id="kpi-orders">Active Orders</h3>
+          <p>142</p>
+        </article>
+
+        <article aria-labelledby="kpi-stock">
+          <h3 id="kpi-stock">Low Stock Alerts</h3>
+          <p>6 Items</p>
+        </article>
+      </section>
+
+      <!-- Accessible Data Table Section -->
+      <section id="inventory-table" aria-labelledby="catalog-heading">
+        <h2 id="catalog-heading">Inventory Catalog</h2>
+
+        <table>
+          <caption>Current product stock levels and unit pricing</caption>
+          <thead>
+            <tr>
+              <th scope="col">SKU</th>
+              <th scope="col">Product Name</th>
+              <th scope="col">Category</th>
+              <th scope="col">Price (USD)</th>
+              <th scope="col">Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">PRD-101</th>
+              <td>Wireless Mechanical Keyboard</td>
+              <td>Peripherals</td>
+              <td>$89.99</td>
+              <td>In Stock</td>
+            </tr>
+            <tr>
+              <th scope="row">PRD-102</th>
+              <td>24-inch IPS Monitor</td>
+              <td>Displays</td>
+              <td>$149.00</td>
+              <td>In Stock</td>
+            </tr>
+            <tr>
+              <th scope="row">PRD-103</th>
+              <td>Braided USB-C Hub</td>
+              <td>Accessories</td>
+              <td>$24.50</td>
+              <td>Low Stock</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Accessible Form Section -->
+      <section id="quick-add" aria-labelledby="form-heading">
+        <h2 id="form-heading">Add New Product</h2>
+
+        <form action="#" method="post">
+          <fieldset>
+            <legend>Product Details</legend>
+
+            <div>
+              <label for="product-name">Product Name (required)</label>
+              <input type="text" id="product-name" name="product_name" required minlength="3" maxlength="80">
+            </div>
+
+            <div>
+              <label for="product-category">Category</label>
+              <select id="product-category" name="category" required>
+                <option value="">-- Select a category --</option>
+                <option value="peripherals">Peripherals</option>
+                <option value="displays">Displays</option>
+                <option value="accessories">Accessories</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="product-price">Unit Price in USD (required)</label>
+              <input type="number" id="product-price" name="price" required min="0.01" step="0.01">
+            </div>
+
+            <div>
+              <label for="supplier-email">Supplier Contact Email</label>
+              <input type="email" id="supplier-email" name="supplier_email" required placeholder="vendor@example.com">
+            </div>
+          </fieldset>
+
+          <button type="submit">Save Product</button>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <!-- Accessible Modal Dialog -->
+  <dialog id="confirm-modal" aria-labelledby="modal-title" aria-describedby="modal-desc">
+    <h2 id="modal-title">Confirm Action</h2>
+    <p id="modal-desc">Are you sure you want to export the current inventory report?</p>
+    <form method="dialog">
+      <button type="submit" value="cancel">Cancel</button>
+      <button type="submit" value="confirm">Confirm Export</button>
+    </form>
+  </dialog>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <p>&copy; 2026 NexusOps Enterprise Dashboard — Built by Raghul A for RabTech Academy.</p>
+  </footer>
+</body>
+</html>
